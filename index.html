@@ -42,22 +42,26 @@ a{color:var(--ac)}
 <section id="learn">
   <div class="card">
     <h2>文を追加</h2>
+    <p><input id="no" inputmode="numeric" placeholder="番号(空欄なら自動)"></p>
+    <p><input id="cat" list="cats" placeholder="区分(例: 仮定法)"><datalist id="cats"></datalist></p>
     <p><input id="en" placeholder="英文" autocapitalize="off"></p>
     <p><input id="ja" placeholder="日本語訳"></p>
     <button class="main" id="add">追加</button>
     <details><summary>まとめて追加する</summary>
-      <p class="sub">1行に1つ、「英文 | 日本語訳」の形で貼り付けます。</p>
+      <p class="sub">1行に1つ、「番号 | 区分 | 英文 | 日本語訳」の形で貼り付けます。</p>
       <textarea id="bulk" rows="4"></textarea>
       <div class="row"><button id="addx">まとめて追加</button></div>
     </details>
   </div>
-  <div class="card"><h2 id="count"></h2><div id="list"></div></div>
+  <div class="card"><button id="sync">PCで追加した例文を読み込む</button></div>
+  <div class="card"><select id="filter" aria-label="区分" style="width:100%"></select><h2 id="count"></h2><div id="list"></div></div>
 </section>
 
 <section id="quiz" hidden>
   <div class="card">
     <div class="row">
       <select id="mode" aria-label="形式"><option value="je">日本語を見て英語を言う</option><option value="hint">頭文字ヒントで言う</option><option value="li">聞いて繰り返す</option></select>
+      <select id="qcat" aria-label="区分"></select>
       <select id="scope" aria-label="範囲"><option value="all">すべて</option><option value="weak">まだ言えない文</option></select>
       <label><input type="checkbox" id="shuffle" style="width:auto;min-height:0"> 順番を混ぜる</label>
       <button class="main" id="start">開始</button>
@@ -103,6 +107,26 @@ function speak(text,times=1){
   for(let i=0;i<times;i++){const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=+$("rate").value;speechSynthesis.speak(u)}
 }
 async function copy(text,box){box.hidden=false;box.value=text;try{await navigator.clipboard.writeText(text);say("コピーしました。")}catch{box.select();say("欄の文字を長押ししてコピーしてください。")}}
+const num=x=>Number.isFinite(x.no)?x.no:Infinity;
+const sorted=()=>[...items].sort((a,b)=>num(a)-num(b)||0);
+const inCat=(x,v)=>!v||"c:"+(x.cat||"")===v;
+const label=x=>[Number.isFinite(x.no)?"No."+x.no:"",x.cat?"【"+x.cat+"】":""].join(" ").trim();
+function parse(line){
+  const c=line.split(/[|｜\t]/).map(t=>t.trim());
+  if(c[0]==="")c.shift();if(c[c.length-1]==="")c.pop();
+  const x={};
+  if(c.length>=3&&/^\d*$/.test(c[0].normalize("NFKC"))){const n=c.shift().normalize("NFKC");if(n)x.no=+n}
+  if(c.length===3){const k=c.shift();if(k)x.cat=k}
+  if(c.length!==2||!c[0]||!c[1])return null;
+  x.en=c[0];x.ja=c[1];return x;
+}
+function upsert(x){const old=items.find(y=>y.en===x.en);if(old)Object.assign(old,x);else items.push(x)}
+const dup=()=>{const n=items.map(x=>x.no).filter(Number.isFinite);const d=[...new Set(n.filter((v,i)=>n.indexOf(v)!==i))];return d.length?` 番号が重複しています: ${d.join("、")}`:""};
+function options(){
+  const cats=[...new Set(items.map(x=>x.cat||""))].sort((a,b)=>a.localeCompare(b,"ja"));
+  for(const id of["filter","qcat"]){const v=$(id).value;$(id).replaceChildren(...[["","すべての区分"],...cats.map(c=>["c:"+c,c||"区分なし"])].map(([val,t])=>{const o=el("option",t);o.value=val;return o}));$(id).value=v;if($(id).selectedIndex<0)$(id).value=""}
+  $("cats").replaceChildren(...["仮定法","関係代名詞","現在完了","不定詞","動名詞","受動態","比較",...cats].filter((c,i,a)=>c&&a.indexOf(c)===i).map(c=>{const o=el("option");o.value=c;return o}));
+}
 function explain(x){
   const box=el("div",null,"box");
   if(x.note)box.append(el("div",x.note,"note"));
@@ -114,30 +138,40 @@ function explain(x){
   box.append(c,req,el("p"),a,el("p"),t,s);return box;
 }
 function render(){
-  $("count").textContent=`登録した文(${items.length})`;
-  $("list").replaceChildren(...items.map((x,i)=>{
+  options();
+  const shown=sorted().filter(x=>inCat(x,$("filter").value));
+  $("count").textContent=`登録した文(${shown.length})`;
+  $("list").replaceChildren(...shown.map(x=>{
     const w=el("div",null,"ex"),m=el("div"),r=el("div",null,"row"),p=el("button","▶"),h=el("button",x.note?"解説を見る":"解説"),d=el("button","削除");
     p.setAttribute("aria-label","音声を聞く");p.onclick=()=>speak(x.en);
     h.onclick=()=>{open=open===x?null:x;render()};
-    let sure=false;d.onclick=()=>{if(!sure){sure=true;d.textContent="もう一度押すと削除";return}items=items.filter((_,j)=>j!==i);save();render()};
-    r.append(p,h,d);m.append(el("div",x.en),el("div",x.ja,"sub"),r);if(open===x)m.append(explain(x));w.append(m);return w}));
+    let sure=false;d.onclick=()=>{if(!sure){sure=true;d.textContent="もう一度押すと削除";return}items=items.filter(y=>y!==x);save();render()};
+    r.append(p,h);if(x.src!=="file")r.append(d);m.append(el("div",label(x),"sub"),el("div",x.en),el("div",x.ja,"sub"),r);if(open===x)m.append(explain(x));w.append(m);return w}));
 }
-$("add").onclick=()=>{const en=$("en").value.trim(),ja=$("ja").value.trim();if(!en||!ja){say("英文と日本語訳の両方を入力してください。");return}items=[...items,{en,ja}];$("en").value=$("ja").value="";say("追加しました。");save();render()};
+$("add").onclick=()=>{
+  const en=$("en").value.trim(),ja=$("ja").value.trim(),cat=$("cat").value.trim(),n=$("no").value.normalize("NFKC").trim();
+  if(!en||!ja){say("英文と日本語訳の両方を入力してください。");return}
+  if(n&&!/^\d+$/.test(n)){say("番号は数字で入力してください。");return}
+  const old=items.find(x=>x.en===en),x={en,ja};
+  if(cat)x.cat=cat;
+  if(n)x.no=+n;else if(!old||!Number.isFinite(old.no))x.no=Math.max(0,...items.map(y=>Number.isFinite(y.no)?y.no:0))+1;
+  upsert(x);$("no").value=$("en").value=$("ja").value="";say((old?"同じ英文があったので更新しました。":"追加しました。")+dup());save();render()};
 $("addx").onclick=()=>{
-  const ok=[],ng=[];
-  for(const line of $("bulk").value.split("\n")){if(!line.trim())continue;const c=line.split(/[|｜\t]/).map(s=>s.trim()).filter(Boolean);c.length===2?ok.push({en:c[0],ja:c[1]}):ng.push(line)}
-  if(!ok.length){say("「英文 | 日本語訳」の形の行がありません。");return}
-  items=[...items,...ok];$("bulk").value=ng.join("\n");say(`${ok.length}件追加しました。`+(ng.length?` 読めなかった${ng.length}行は欄に残しています。`:""));save();render();
+  let n=0;const ng=[];
+  for(const line of $("bulk").value.split("\n")){if(!line.trim())continue;const x=parse(line);if(x){upsert(x);n++}else ng.push(line)}
+  if(!n){say("読める行がありません。「番号 | 区分 | 英文 | 日本語訳」の形で貼り付けてください。");return}
+  $("bulk").value=ng.join("\n");say(`${n}件登録しました。`+(ng.length?` 読めなかった${ng.length}行は欄に残しています。`:"")+dup());save();render();
 };
+$("filter").onchange=()=>{open=null;render()};
 const hint=s=>s.replace(/[A-Za-z][A-Za-z']*/g,w=>w[0]+"_".repeat(w.length-1));
 function showQ(){
-  const x=quiz[qi],m=$("mode").value;$("qinfo").textContent=`${qi+1} / ${quiz.length}`;
+  const x=quiz[qi],m=$("mode").value;$("qinfo").textContent=`${qi+1} / ${quiz.length} ${label(x)}`;
   $("qtext").textContent=m==="je"?x.ja:m==="hint"?x.ja+"\n"+hint(x.en):"音声を聞いて、まねして言ってください。";
   $("qtext").style.whiteSpace="pre-wrap";$("key").hidden=true;
 }
 function reveal(){const x=quiz[qi];$("key").replaceChildren(el("div",x.en),el("div",x.ja,"sub"));if(x.note)$("key").append(el("div",x.note,"note"));$("key").hidden=false}
 $("start").onclick=()=>{
-  quiz=items.filter(x=>$("scope").value==="all"||!x.ok);
+  quiz=sorted().filter(x=>inCat(x,$("qcat").value)&&($("scope").value==="all"||!x.ok));
   if($("shuffle").checked)for(let i=quiz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quiz[i],quiz[j]]=[quiz[j],quiz[i]]}
   if(!quiz.length){say("練習する文がありません。");$("q").hidden=true;return}
   qi=0;say();$("q").hidden=false;showQ();if($("mode").value==="li")speak(quiz[0].en);
@@ -145,12 +179,28 @@ $("start").onclick=()=>{
 function mark(ok){quiz[qi].ok=ok;save();if(++qi>=quiz.length){$("q").hidden=true;say(`一周しました。まだ言えない文は${items.filter(x=>!x.ok).length}件です。`);return}showQ();if($("mode").value==="li")speak(quiz[qi].en)}
 $("ok").onclick=()=>mark(true);$("ng").onclick=()=>mark(false);
 $("qplay").onclick=()=>speak(quiz[qi].en);$("qplay3").onclick=()=>speak(quiz[qi].en,3);$("show").onclick=reveal;
-$("mode").onchange=$("scope").onchange=()=>{$("q").hidden=true};
+$("mode").onchange=$("scope").onchange=$("qcat").onchange=()=>{$("q").hidden=true};
 $("exp").onclick=()=>copy(JSON.stringify(items),$("io"));
 let sureImp=false;
 $("imp").onclick=()=>{let a;try{a=JSON.parse($("io").value)}catch{}if(!valid(a)){say("内容を読み取れません。コピーした全文を貼り付けてください。");return}if(!sureImp){sureImp=true;say("今のデータは置き換わります。よければもう一度押してください。");return}sureImp=false;items=a;broken=false;$("io").value="";save();render();say("復元しました。")};
 $("tabs").onclick=e=>{const t=e.target.dataset.t;if(!t)return;for(const s of["learn","quiz","data"])$(s).hidden=s!==t;for(const b of $("tabs").children)b.classList.toggle("on",b===e.target);$("q").hidden=true;say();render()};
-render();if(broken)save();
+async function sync(manual){
+  if(broken)return;
+  let text;
+  try{const res=await fetch("reibun.txt",{cache:"no-store"});if(!res.ok)throw 0;text=await res.text()}catch{if(manual)say("例文ファイルを読み込めませんでした。通信を確認してください。");return}
+  const file=new Map();let bad=0;
+  for(const line of text.replace(/^\uFEFF/,"").split("\n")){if(!line.trim()||line.trim().startsWith("#"))continue;const x=parse(line);x?file.set(x.en,x):bad++}
+  if(!file.size){if(manual)say("例文ファイルに読める行がありません。");return}
+  const before=JSON.stringify(items),have=new Set(items.map(x=>x.en));let n=0;
+  items=items.filter(x=>x.src!=="file"||file.has(x.en)||x.note);
+  for(const x of items){if(file.has(x.en)){delete x.no;delete x.cat;Object.assign(x,file.get(x.en),{src:"file"})}else delete x.src}
+  for(const[en,x]of file)if(!have.has(en)){items.push({...x,src:"file"});n++}
+  if(JSON.stringify(items)!==before){save();if($("quiz").hidden){open=null;render()}}
+  if(manual||n||bad)say(`${n}件追加しました。`+(bad?` 形が違う行が${bad}行あります。`:"")+dup());
+}
+$("sync").onclick=()=>sync(true);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!open)sync()});
+render();if(broken)save();sync();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
