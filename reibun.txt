@@ -1,0 +1,2 @@
+| 文の種類　| We go to school even on Saturdays. | 私たちは土曜日も学校にいきます。
+| 文の種類　| We don't go to school on Sundays.　| 私たちは日曜日は学校に行きません。
