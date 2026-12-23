@@ -16,3 +16,178 @@
 | 文の種類 | Open the door, please. | ドアを開けてください。
 | 文の種類 | Pass me the salt, will you? | 塩をとってくれませんか。
 | 文の種類 | Let’s take a break. | 少し休みましょう。
+| 動詞と文型 | He didn’t move. | 彼は動かなかった。
+| 動詞と文型 | He didn’t move the desk. | 彼はその机を動かさなかった。
+| 動詞と文型 | I had a headache yesterday. | 昨日は頭痛がしました。
+| 動詞と文型 | My brother likes surfing. | 私の兄はサーフィンが好きです。
+| 動詞と文型 | He smiled. | 彼はほほえんだ。
+| 動詞と文型 | The movie was funny. | その映画はおもしろかった。
+| 動詞と文型 | We cleaned the classroom. | 私たちは教室をそうじした。
+| 動詞と文型 | My father bought me a watch. | 父は私に腕時計を買ってくれた。
+| 動詞と文型 | They made me angry. | 彼らは私を怒らせた。
+| 動詞と文型 | My uncle gave his watch to me. | おじは自分の腕時計を私にくれた。
+| 動詞と文型 | My uncle bought an MP3 player for me. | おじがMP3プレーヤーを私に買ってくれた。
+| 動詞と文型 | There is a cat under the table. | テーブルの下にネコがいます。
+| 動詞と文型 | There are three children in the park. | 公園には子どもが3人います。
+| 動詞と文型 | He ran to me. | 彼は私のところに走って来た。
+| 動詞と文型 | He runs a coffee shop. | 彼は喫茶店を経営している。
+| 動詞と文型 | We discussed his plan. | 私たちは彼の計画について議論した。
+| 動詞と文型 | I don’t agree with you. | あなたの言うことには同意しません。
+| 動詞と時制 | I love chocolate ice cream. | 私はチョコレートアイスクリームが大好きです。
+| 動詞と時制 | I always drink coffee at breakfast. | 私は朝食の時にはいつもコーヒーを飲む。
+| 動詞と時制 | The earth goes around the sun. | 地球は太陽の周りを回る。
+| 動詞と時制 | She is playing the piano now. | 彼女は今，ピアノをひいています。
+| 動詞と時制 | These days, I am eating a lot of vegetables. | このごろ私は，野菜をたくさん食べています。
+| 動詞と時制 | The store was full of young people last week. | 先週，その店は若い人たちでいっぱいだった。
+| 動詞と時制 | I usually rode my bicycle to school. | 私はたいてい自転車で通学した。
+| 動詞と時制 | We went to a concert last night. | 私たちは昨夜，コンサートに行った。
+| 動詞と時制 | I was watching TV around noon. | 正午ごろ，私はテレビを見ていた。
+| 動詞と時制 | I was coughing all night long. | 私は一晩中せきをしていた。
+| 動詞と時制 | My brother will be twenty next year. | 私の兄は来年20歳になります。
+| 動詞と時制 | I will give you my answer tomorrow. | 明日返事をします。
+| 動詞と時制 | I’m going to buy a digital camera. | 私はデジタルカメラを買うつもりです。
+| 動詞と時制 | Are you going to study abroad next year? | 来年留学するつもりですか。
+| 動詞と時制 | It’s going to rain. | 雨が降るだろう。
+| 動詞と時制 | We will be playing tennis at this time tomorrow. | 明日の今ごろは，私たちはテニスをしているだろう。
+| 動詞と時制 | I will be meeting him at the airport next week. | 来週，彼を空港に迎えに行くことになっている。
+| 動詞と時制 | The birds will fly south when winter comes. | 冬が来ると，その鳥は南へ飛んでいくだろう。
+| 動詞と時制 | If it is fine tomorrow, let’s go swimming. | 明日晴れたら，泳ぎに行こうよ。
+| 動詞と時制 | The old bear in the zoo is dying. | 動物園の年老いたクマは死にかけている。
+| 動詞と時制 | Tom is always thinking of other people. | トムはいつも他人のことを考えている。
+| 動詞と時制 | Our flight leaves at 11:45. | 私たちが乗る飛行機は11時45分に出発する。
+| 動詞と時制 | I’m leaving for Paris tomorrow morning. | 私は明日の朝，パリへ向けて出発します。
+| 完了形 | I have already spent all my money. | もうお金を全部使ってしまったんです。
+| 完了形 | Henry has just finished his homework. | ヘンリーはちょうど宿題をやり終えたところです。
+| 完了形 | I have visited London twice. | 私は2度，ロンドンを訪れたことがある。
+| 完了形 | Have you ever climbed Mt. Fuji? | 今までに富士山に登ったことがありますか。
+| 完了形 | We have lived in this house since 1992. | 私たちは1992年からこの家に住んでいます。
+| 完了形 | I have known Greg for 20 years. | グレッグと私は，知り合ってから20年になる。
+| 完了形 | I have been doing this puzzle for 30 minutes. | 私は30分間，このパズルをやり続けている。
+| 完了形 | How long have you been waiting here? | ここでどのくらい待っているのですか。
+| 完了形 | The game had already begun when we arrived at the stadium. | 私たちが競技場に着いた時，すでに試合は始まっていた。
+| 完了形 | I had never spoken to a foreigner before I entered college. | 大学に入るまで，私は1度も外国人と話したことがなかった。
+| 完了形 | They had known each other for ten years when they got married. | 彼らが結婚した時，知り合ってから10年になっていた。
+| 完了形 | I had been driving for two hours when I found the gas station. | ガソリンスタンドを見つけた時，私は2時間ずっと運転していた。
+| 完了形 | I realized that I had left my umbrella in his car. | 彼の車の中にかさを置き忘れたことに気づいた。
+| 完了形 | The concert will have finished by three. | 3時までには，コンサートは終わってしまっているだろう。
+| 完了形 | I will have seen the musical three times if I see it again. | もう1回見たら，私はそのミュージカルを3回見たことになる。
+| 完了形 | Next month we will have been married for twenty years. | 来月で私たちは結婚して20年になります。
+| 助動詞 | David can speak Japanese, but he can’t write it. | デイビッドは日本語を話すことはできるが，書くことはできない。
+| 助動詞 | You will be able to swim soon. | あなたはすぐに泳げるようになるでしょう。
+| 助動詞 | She could play the violin at five. | 彼女は5歳でバイオリンが弾けた。
+| 助動詞 | I was able to swim 200 meters yesterday. | 私は昨日，200メートル泳ぐことができた。
+| 助動詞 | You can enter if you have a ticket. | チケットがあれば，入場できます。
+| 助動詞 | Can I turn on the radio? | ラジオをつけてもいいですか。
+| 助動詞 | Can you open the window? | 窓を開けてくれませんか。
+| 助動詞 | May I use your bathroom? | トイレをお借りしてもよろしいですか。
+| 助動詞 | You must attend the meeting. | あなたはその会合に出席しなければならない。
+| 助動詞 | I had to write a report about my summer vacation. | 私は夏休みについてのレポートを書かなければならなかった。
+| 助動詞 | You must not use a cellphone in class. | 授業中に携帯電話を使ってはいけない。
+| 助動詞 | You don’t have to take off your shoes here. | ここでくつを脱ぐ必要はありません。
+| 助動詞 | You should exercise every day. | あなたは毎日運動すべきです。
+| 助動詞 | We ought to save energy. | エネルギーを節約すべきだ。
+| 助動詞 | You had better report the accident to the police. | その事故のことを警察に通報しなさい。
+| 助動詞 | Anybody can make mistakes. | だれにだって間違いはありうる。
+| 助動詞 | The light in the sky could be a plane. | 空のあの光は飛行機かもしれない。
+| 助動詞 | We may have some rain tomorrow. | 明日はいくらか雨が降るかもしれません。
+| 助動詞 | He might come to the party with his wife. | 彼は奥さんといっしょにパーティーに来るかもしれません。
+| 助動詞 | The phone is ringing. That will be my father. | 電話が鳴っている。たぶん私の父だろう。
+| 助動詞 | She must be Bobby’s sister. | 彼女はボビーのお姉さんに違いない。
+| 助動詞 | Karen can’t be home now. | カレンが今，家にいるはずはない。
+| 助動詞 | My parents should be in Boston by now. | 両親は今ごろはボストンにいるはずだ。
+| 助動詞 | Our guests ought to be here in a few minutes. | お客様は数分後にお越しになるはずです。
+| 助動詞 | I will do my best in my new job. | 新しい仕事に全力を尽くすつもりです。
+| 助動詞 | He won’t listen to our advice. | 彼は私たちの助言を聞こうとしない。
+| 助動詞 | My brother wouldn’t eat carrots when he was a boy. | 私の弟は，少年のころ，どうしてもニンジンを食べなかった。
+| 助動詞 | My grandfather will often go fishing on Sundays. | 祖父は日曜日になるとよく釣りに出かける。
+| 助動詞 | My grandfather would often take me to the zoo on weekends. | 祖父は週末に私をよく動物園に連れていってくれたものでした。
+| 助動詞 | Will you close the window? | 窓を閉めてくれませんか。
+| 助動詞 | Would you be quiet for a minute? | 少しのあいだ静かにしていていただけませんか。
+| 助動詞 | Shall I make some tea? | お茶をいれましょうか。
+| 助動詞 | Shall we throw away these old magazines? | これらの古い雑誌は捨てましょうよ。
+| 助動詞 | You needn’t worry about me. | 私のことは心配しなくてもいい。
+| 助動詞 | I used to go to a gym after work, but now I don’t. | 以前は仕事の後にジムに行ったものだが，今は行かない。
+| 助動詞 | There used to be a post office on this corner. | 以前，この角に郵便局があった（が今はない）。
+| 助動詞 | You may have heard this joke before. | この冗談は前に聞いたことがあるかもしれませんね。
+| 助動詞 | He could have left his umbrella in the shop. | 彼はその店にカサを忘れたのかもしれない。
+| 助動詞 | He must have told me a lie. | 彼は私にうそを言ったに違いない。
+| 助動詞 | The game should have started at noon. | 正午にはその試合は始まっていたはずだ。
+| 助動詞 | He cannot have accepted your plan. | 彼があなたの計画を受け入れたはずがない。
+| 助動詞 | You should have got up at seven. | あなたは7時に起きるべきだったのに。
+| 助動詞 | You need not have bought so much meat. | そんなにたくさんの肉を買う必要はなかったのに。
+| 助動詞 | I’d like to join your team. | あなたたちのチームに入りたいのですが。
+| 助動詞 | I’d rather stay home. | 私は家にいたいのです。
+| 助動詞 | She may well be tired after her trip. | 彼女はたぶん旅行の後で疲れているのだろう。
+| 助動詞 | You’ll never solve that problem. You might as well give up. | 君はあの問題を解くことは決してできないよ。あきらめたほうがいいよ。
+| 助動詞 | You might as well throw your money away as buy such a thing. | あんなものを買うなんて，お金を捨てるようなものだよ。
+| 助動詞 | It is natural that he should like you. | 彼があなたを好きなのは当然だ。
+| 助動詞 | It is necessary that you should take this medicine. | あなたにはこの薬を飲むことが必要だ。
+| 助動詞 | I suggest that you should stay at the hotel. | そのホテルに泊まることをお勧めします。
+| 態 | This car was repaired by my brother. | この車は私の兄によって修理された。
+| 態 | This temple was built about 500 years ago. | この寺は約500年前に建てられた。
+| 態 | The book can be borrowed from the library. | その本は図書館から借りることができる。
+| 態 | The stadium is being built now. | その競技場は，現在建設中です。
+| 態 | This song has been sung by a lot of singers. | この歌はたくさんの歌手によって歌われてきた。
+| 態 | His name was not found on the list. | 彼の名前はそのリストにのっていなかった。
+| 態 | Bad words must not be used in the classroom. | 下品なことばは教室で使ってはいけません。
+| 態 | Was this bag made in Italy? | このかばんはイタリア製ですか。
+| 態 | Who was invited to the party? | だれがそのパーティーに招待されましたか。
+| 態 | When was this bridge built? | この橋はいつ造られたのですか。
+| 態 | Jim was sent a Christmas card by Mary. | ジムはメアリーからクリスマスカードを送られた。
+| 態 | A Christmas card was sent to Jim by Mary. | クリスマスカードが，メアリーによってジムに送られた。
+| 態 | The baby was named Carl by his grandfather. | その赤ちゃんは祖父によってカールと名づけられた。
+| 態 | The cat was taken care of by my sister. | そのネコは私の姉に世話をされた。
+| 態 | It is said that his mother is an actress. | 彼のお母さんは女優だと言われています。
+| 態 | The street lights were switched on at sunset. | 街灯は日没時に点灯された。
+| 態 | The street lights were switched on. | 街灯は点灯されていた。
+| 態 | My glasses got broken while I was playing soccer. | サッカーをしていた時に，私のメガネが壊れた。
+| 態 | The top of the mountain is covered with snow. | その山の頂上は雪で覆われている。
+| 態 | The driver was killed in the accident. | そのドライバーはその事故で亡くなった。
+| 態 | She was shocked at the news. | 彼女はその知らせにショックを受けた。
+| 不定詞 | Our plan is to climb the mountain tomorrow. | 私たちの計画は，明日その山に登ることです。
+| 不定詞 | It is useful to have a driver’s license. | 運転免許を持っていると便利だ。
+| 不定詞 | My son needs to see a dentist. | 私の息子は歯医者さんに診てもらう必要がある。
+| 不定詞 | Sam finds it easy to make friends. | サムは友人をつくることは簡単だと思っている。
+| 不定詞 | I’m looking for someone to help me with my work. | 私は，私の仕事を手伝ってくれる人を探しています。
+| 不定詞 | I have a lot of homework to do. | やらなければならない宿題がたっぷりある。
+| 不定詞 | Do you have anything to write with? | 何か書くものを持っていますか。
+| 不定詞 | We were surprised at her decision to become an actress. | 私たちは，女優になるという彼女の決心に驚いた。
+| 不定詞 | She is working hard to buy a car. | 彼女は車を買うために一生懸命働いている。
+| 不定詞 | They came home to find that the window was broken. | 彼らが帰宅してみると，窓が割れていることがわかった。
+| 不定詞 | I’m very happy to meet you. | あなたにお会いできてとてもうれしいです。
+| 不定詞 | He must be a genius to understand the theory. | その理論を理解しているとは，彼は天才に違いない。
+| 不定詞 | You were careless to make such a mistake. | そんな間違いをするなんて，君は不注意だったね。
+| 不定詞 | It is kind of you to help me. | 手伝ってくださるなんて，ご親切ですね。
+| 不定詞 | I want you to be more careful. | 君にはもっと慎重になってもらいたい。
+| 不定詞 | My mother told me to eat more vegetables. | 母は私にもっと野菜を食べるようにと言った。
+| 不定詞 | She went to the airport to meet her friends. | 彼女は友だちを出迎えるために空港に行った。
+| 不定詞 | It is difficult to find a good job. | よい仕事を見つけるのは難しい。
+| 不定詞 | His dream is to become a movie star. | 彼の夢は，映画スターになることだ。
+| 不定詞 | It is necessary for you to see a doctor. | 君は，医者に診てもらうことが必要だ。
+| 不定詞 | He promised not to be late again. | 彼は二度と遅刻しないと約束した。
+| 不定詞 | My mother made me wait outside the store. | 母は私をその店の外で待たせた。
+| 不定詞 | He had the doctor look at his leg. | 彼はその医者に足を診てもらった。
+| 不定詞 | I saw the boy fall down. | 私はその男の子が転ぶのを見た。
+| 不定詞 | My dog seems to understand English. | ぼくの犬は，英語を理解しているようだ。
+| 不定詞 | The children appeared to be happy. | 子どもたちはうれしそうだった。
+| 不定詞 | The Romans seem to have built this castle. | ローマ人がこの城を建てたらしい。
+| 不定詞 | The boy appeared to have been hurt in the accident. | その男の子は事故でけがをしたようだった。
+| 不定詞 | The ship seems to be sinking! | 船が沈みかけているみたいだぞ！
+| 不定詞 | I want to be left alone. | 私をひとりにしておいてほしい。
+| 不定詞 | I happened to see Jim in a bookstore. | 私は本屋で偶然ジムに会った。
+| 不定詞 | His story turned out to be true. | 彼の話は本当だとわかった。
+| 不定詞 | I came to like the small town. | 私はその小さな町が好きになった。
+| 不定詞 | The next meeting is to take place in Hong Kong. | 次の会合は香港で開催されることになっている。
+| 不定詞 | You are to show your student card at the entrance. | 入口で学生証を見せなければなりません。
+| 不定詞 | Not a sound was to be heard. | 物音ひとつ聞こえなかった。
+| 不定詞 | Poetry is hard to translate. | 詩は翻訳するのが難しい。
+| 不定詞 | Our teacher is easy to talk with. | 私たちの先生は話しやすい。
+| 不定詞 | This curry is too spicy for me to eat. | このカレーは私が食べるには辛すぎる。
+| 不定詞 | She was kind enough to carry my baggage. | 彼女は親切にも私の荷物を運んでくれた。
+| 不定詞 | She was so kind as to carry my baggage. | 彼女は私の荷物を運んでくれるほど親切だった。
+| 不定詞 | I left early so as to avoid heavy traffic. | 渋滞を避けるために，私は早く出発した。
+| 不定詞 | I hurried in order not to miss the train. | その電車に乗り遅れないように，私は急いだ。
+| 不定詞 | You should teach your children how to swim. | あなたは自分の子どもたちに泳ぎ方を教えるべきです。
+| 不定詞 | To tell you the truth, that jacket doesn’t suit you. | 本当のことを言えば，あのジャケットは君には似合わないよ。
+| 不定詞 | Strange to say, the missing plane was never found. | 不思議な話なんだが，その行方不明の飛行機はついに見つからなかったんだ。
+| 不定詞 | “Would you like to go to the movies?” “I’d love to.” | 「映画を見に行かない？」「ぜひ行きたいわ。」
