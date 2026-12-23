@@ -1,2 +1,18 @@
 | 文の種類　| We go to school even on Saturdays. | 私たちは土曜日も学校にいきます。
 | 文の種類　| We don't go to school on Sundays.　| 私たちは日曜日は学校に行きません。
+| 文の種類 | “Are you hungry?” “Yes, I am.” | 「おなかはすいていますか。」「はい，すいています。」
+| 文の種類 | “Do you know her name?” “Yes, I do.” | 「彼女の名前を知っていますか。」「はい，知っています。」
+| 文の種類 | “Can you play the piano?” “No, I can’t.” | 「ピアノをひくことができますか。」「いいえ，できません。」
+| 文の種類 | “Who painted this picture?” “My father did.” | 「だれがこの絵を描いたのですか。」「私の父です。」
+| 文の種類 | “What are you doing?” “I’m waiting for Mike.” | 「何をしてるの？」「マイクを待っているんだ。」
+| 文の種類 | Be careful! | 気をつけて！
+| 文の種類 | Wait for me. | 待ってよ。
+| 文の種類 | Don’t be so noisy! | そんなにうるさくするな！
+| 文の種類 | Don’t worry. | 心配しないで。
+| 文の種類 | How kind you are! | あなたはなんて親切なんでしょう！
+| 文の種類 | What a beautiful stone this is! | これはなんて美しい石なんでしょう！
+| 文の種類 | “Did you come here by bicycle or on foot?” “By bicycle.” | 「ここには自転車で来ましたか，歩いて来ましたか。」「自転車で来ました。」
+| 文の種類 | “Which do you like better, dogs or cats?” “I like cats better.” | 「イヌとネコとどちらが好きですか。」「ネコのほうが好きです。」
+| 文の種類 | Open the door, please. | ドアを開けてください。
+| 文の種類 | Pass me the salt, will you? | 塩をとってくれませんか。
+| 文の種類 | Let’s take a break. | 少し休みましょう。
