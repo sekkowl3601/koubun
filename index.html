@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>重要構文トレーナー</title>
+<title>暗唱例文トレーナー</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="構文">
+<meta name="apple-mobile-web-app-title" content="暗唱">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -26,6 +26,8 @@ input,textarea{width:100%}
 .ex{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
 .ex div{flex:1;min-width:0;overflow-wrap:anywhere}
 .box{background:var(--acbg);border-radius:8px;padding:12px;overflow-wrap:anywhere}
+.note{white-space:pre-wrap;margin-top:6px}
+a{color:var(--ac)}
 .big{font-size:1.25rem;margin:10px 0;overflow-wrap:anywhere}
 #msg{color:var(--ac);min-height:1.5em}
 [hidden]{display:none!important}
@@ -33,38 +35,38 @@ input,textarea{width:100%}
 </head>
 <body>
 <main>
-<h1>重要構文トレーナー</h1>
-<div class="row" id="tabs"><button data-t="learn" class="on">例文</button><button data-t="quiz">練習</button><button data-t="data">バックアップ</button></div>
+<h1>暗唱例文トレーナー</h1>
+<div class="row" id="tabs"><button data-t="learn" class="on">例文</button><button data-t="quiz">暗唱</button><button data-t="data">バックアップ</button></div>
 <div id="msg" role="status"></div>
 
 <section id="learn">
   <div class="card">
-    <label>構文を選ぶ<select id="pick" style="width:100%"></select></label>
-    <div class="row"><input id="np" placeholder="新しい構文(例: as soon as)"><input id="nm" placeholder="意味(例: ~するとすぐに)"><button class="main" id="addp">構文を追加</button></div>
+    <h2>文を追加</h2>
+    <p><input id="en" placeholder="英文" autocapitalize="off"></p>
+    <p><input id="ja" placeholder="日本語訳"></p>
+    <button class="main" id="add">追加</button>
+    <details><summary>まとめて追加する</summary>
+      <p class="sub">1行に1つ、「英文 | 日本語訳」の形で貼り付けます。</p>
+      <textarea id="bulk" rows="4"></textarea>
+      <div class="row"><button id="addx">まとめて追加</button></div>
+    </details>
   </div>
-  <div class="card" id="detail"></div>
-  <div class="card" id="bulkcard">
-    <h2>例文をまとめて追加</h2>
-    <p class="sub">1行に1つ、「英文 | 日本語訳」の形で貼り付けます。</p>
-    <textarea id="bulk" rows="5" placeholder="I'll call you as soon as I get home. | 家に着いたらすぐ電話します。"></textarea>
-    <div class="row"><button class="main" id="addx">追加する</button><button id="copyq">Claudeへの依頼文をコピー</button></div>
-    <textarea id="req" rows="4" readonly hidden></textarea>
-  </div>
+  <div class="card"><h2 id="count"></h2><div id="list"></div></div>
 </section>
 
 <section id="quiz" hidden>
   <div class="card">
     <div class="row">
-      <select id="mode" aria-label="形式"><option value="ej">英和</option><option value="je">和英</option><option value="li">聞き取り</option></select>
-      <select id="scope" aria-label="範囲"><option value="one">選んだ構文</option><option value="all">すべて</option></select>
+      <select id="mode" aria-label="形式"><option value="je">日本語を見て英語を言う</option><option value="hint">頭文字ヒントで言う</option><option value="li">聞いて繰り返す</option></select>
+      <select id="scope" aria-label="範囲"><option value="all">すべて</option><option value="weak">まだ言えない文</option></select>
+      <label><input type="checkbox" id="shuffle" style="width:auto;min-height:0"> 順番を混ぜる</label>
       <button class="main" id="start">開始</button>
     </div>
     <div id="q" hidden>
       <div class="sub" id="qinfo"></div><div class="big" id="qtext"></div>
-      <button id="qplay">▶ 音声を聞く</button>
-      <p><textarea id="ans" rows="2" placeholder="答えのメモ(書かなくてもOK)"></textarea></p>
-      <div class="row"><button id="show">答えを見る</button><button class="main" id="next">次の問題</button></div>
+      <div class="row"><button id="qplay">▶ 音声</button><button id="qplay3">▶ 3回聞く</button><button id="show">答えを見る</button></div>
       <div class="box" id="key" hidden></div>
+      <div class="row"><button class="main" id="ok">言えた</button><button id="ng">まだ</button></div>
     </div>
   </div>
 </section>
@@ -86,55 +88,68 @@ input,textarea{width:100%}
 <script>
 const $=i=>document.getElementById(i);
 const el=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const P=(pattern,meaning,ex)=>({pattern,meaning,examples:ex.map(([en,ja])=>({en,ja}))});
-const START=[
- P("so ~ that ...","とても~なので…",[["I was so tired that I went to bed early.","とても疲れていたので、早く寝ました。"],["The box is so heavy that I can't carry it.","その箱はとても重いので、私は運べません。"]]),
- P("It is ... for A to do","Aが~することは…だ",[["It is important for us to study every day.","私たちが毎日勉強することは大切です。"],["It was difficult for him to answer the question.","彼がその質問に答えるのは難しかったです。"]]),
- P("not only A but also B","AだけでなくBも",[["She speaks not only English but also French.","彼女は英語だけでなくフランス語も話します。"],["Not only my brother but also my parents like soccer.","兄だけでなく両親もサッカーが好きです。"]])
-];
-const KEY="koubun";
-const valid=a=>Array.isArray(a)&&a.every(p=>p&&typeof p.pattern==="string"&&Array.isArray(p.examples)&&p.examples.every(x=>x&&typeof x.en==="string"&&typeof x.ja==="string"));
-let items=START,broken=false,sel=0,quiz=[],qi=0;
+const KEY="anshou";
+const valid=a=>Array.isArray(a)&&a.every(x=>x&&typeof x.en==="string"&&typeof x.ja==="string");
+let items=[{en:"Practice makes perfect.",ja:"習うより慣れよ。"}],broken=false,open=null,quiz=[],qi=0;
 const say=t=>$("msg").textContent=t||"";
 try{const s=localStorage.getItem(KEY);if(s){const a=JSON.parse(s);if(valid(a))items=a;else broken=true}}catch{broken=true}
 function save(){
   if(broken){say("保存データが読めないため、上書きを止めています。バックアップから復元してください。");return}
   try{localStorage.setItem(KEY,JSON.stringify(items))}catch{say("保存できませんでした。")}
 }
-function speak(text){
+function speak(text,times=1){
   if(!window.speechSynthesis){say("この端末では読み上げできません。");return}
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=+$("rate").value;speechSynthesis.speak(u);
+  speechSynthesis.cancel();
+  for(let i=0;i<times;i++){const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=+$("rate").value;speechSynthesis.speak(u)}
 }
-function armed(btn,fn){let a=false;btn.onclick=()=>{if(a)return fn();a=true;btn.textContent="もう一度押すと削除"}}
+async function copy(text,box){box.hidden=false;box.value=text;try{await navigator.clipboard.writeText(text);say("コピーしました。")}catch{box.select();say("欄の文字を長押ししてコピーしてください。")}}
+function explain(x){
+  const box=el("div",null,"box");
+  if(x.note)box.append(el("div",x.note,"note"));
+  const req=el("textarea");req.rows=4;req.readOnly=true;req.hidden=true;
+  const c=el("button","① 依頼文をコピー"),a=el("a","② Claudeを開いて貼り付ける"),t=el("textarea"),s=el("button","③ 解説を保存");
+  a.href="https://claude.ai/new";a.target="_blank";a.rel="noopener";t.rows=4;t.placeholder="Claudeの返事をここに貼り付けます";
+  c.onclick=()=>copy(`次の英文を日本語で解説してください。文の構造、重要な表現と意味、暗唱するときの区切り方を、記号の装飾を使わず簡潔にお願いします。\n英文: ${x.en}\n日本語訳: ${x.ja}`,req);
+  s.onclick=()=>{if(!t.value.trim()){say("解説を貼り付けてください。");return}x.note=t.value.trim();say("解説を保存しました。");save();render()};
+  box.append(c,req,el("p"),a,el("p"),t,s);return box;
+}
 function render(){
-  sel=Math.max(0,Math.min(sel,items.length-1));const p=items[sel];
-  $("pick").replaceChildren(...items.map((x,i)=>{const o=el("option",x.pattern);o.value=i;return o}));$("pick").value=sel;
-  $("detail").hidden=$("bulkcard").hidden=!p;$("detail").replaceChildren();if(!p)return;
-  $("detail").append(el("h2",p.pattern),el("div",p.meaning,"sub"));
-  if(!p.examples.length)$("detail").append(el("p","例文はまだありません。下から追加してください。"));
-  p.examples.forEach((x,i)=>{const r=el("div",null,"ex"),b=el("button","▶"),m=el("div"),d=el("button","削除");b.setAttribute("aria-label","音声を聞く");b.onclick=()=>speak(x.en);m.append(el("div",x.en),el("div",x.ja,"sub"));armed(d,()=>{p.examples.splice(i,1);save();render()});r.append(b,m,d);$("detail").append(r)});
-  const del=el("button","この構文を削除");armed(del,()=>{items=items.filter((_,i)=>i!==sel);save();render()});$("detail").append(del);
+  $("count").textContent=`登録した文(${items.length})`;
+  $("list").replaceChildren(...items.map((x,i)=>{
+    const w=el("div",null,"ex"),m=el("div"),r=el("div",null,"row"),p=el("button","▶"),h=el("button",x.note?"解説を見る":"解説"),d=el("button","削除");
+    p.setAttribute("aria-label","音声を聞く");p.onclick=()=>speak(x.en);
+    h.onclick=()=>{open=open===x?null:x;render()};
+    let sure=false;d.onclick=()=>{if(!sure){sure=true;d.textContent="もう一度押すと削除";return}items=items.filter((_,j)=>j!==i);save();render()};
+    r.append(p,h,d);m.append(el("div",x.en),el("div",x.ja,"sub"),r);if(open===x)m.append(explain(x));w.append(m);return w}));
 }
-$("pick").onchange=()=>{sel=+$("pick").value;$("req").hidden=true;say();render()};
-$("addp").onclick=()=>{const t=$("np").value.trim();if(!t){say("構文を入力してください。");return}items=[...items,{pattern:t,meaning:$("nm").value.trim(),examples:[]}];sel=items.length-1;$("np").value=$("nm").value="";say("追加しました。");save();render()};
+$("add").onclick=()=>{const en=$("en").value.trim(),ja=$("ja").value.trim();if(!en||!ja){say("英文と日本語訳の両方を入力してください。");return}items=[...items,{en,ja}];$("en").value=$("ja").value="";say("追加しました。");save();render()};
 $("addx").onclick=()=>{
   const ok=[],ng=[];
-  for(const line of $("bulk").value.split("\n")){if(!line.trim())continue;const c=line.split(/[|｜\t]/).map(s=>s.trim()).filter(Boolean);c.length===2&&/[A-Za-z]/.test(c[0])&&!/^-+$/.test(c[1])?ok.push({en:c[0].replace(/^(\d+[.)]|[-・*])\s*/,""),ja:c[1]}):ng.push(line)}
+  for(const line of $("bulk").value.split("\n")){if(!line.trim())continue;const c=line.split(/[|｜\t]/).map(s=>s.trim()).filter(Boolean);c.length===2?ok.push({en:c[0],ja:c[1]}):ng.push(line)}
   if(!ok.length){say("「英文 | 日本語訳」の形の行がありません。");return}
-  items[sel].examples.push(...ok);$("bulk").value=ng.join("\n");say(`${ok.length}件追加しました。`+(ng.length?` 読めなかった${ng.length}行は欄に残しています。`:""));save();render();
+  items=[...items,...ok];$("bulk").value=ng.join("\n");say(`${ok.length}件追加しました。`+(ng.length?` 読めなかった${ng.length}行は欄に残しています。`:""));save();render();
 };
-async function copy(text,box){box.hidden=false;box.value=text;try{await navigator.clipboard.writeText(text);say("コピーしました。")}catch{box.select();say("欄の文字を長押ししてコピーしてください。")}}
-$("copyq").onclick=()=>{const p=items[sel];copy(`英語の構文「${p.pattern}」(${p.meaning})を使った例文を5つ作ってください。前置きや番号は付けず、1行に1つ「英文 | 日本語訳」の形だけで出力してください。`,$("req"))};
-function showQ(){const c=quiz[qi],m=$("mode").value;$("qinfo").textContent=`${qi+1} / ${quiz.length}問`;$("qtext").textContent=m==="ej"?c.en:m==="je"?c.ja:"音声を聞いて、日本語にしてください。";$("qplay").hidden=m==="je";$("ans").value="";$("key").hidden=true}
-$("start").onclick=()=>{const src=$("scope").value==="all"?items:items.slice(sel,sel+1);quiz=src.flatMap(p=>p.examples.map(x=>({...x,p:p.pattern})));for(let i=quiz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quiz[i],quiz[j]]=[quiz[j],quiz[i]]}if(!quiz.length){say("例文がありません。");$("q").hidden=true;return}qi=0;say();$("q").hidden=false;showQ()};
+const hint=s=>s.replace(/[A-Za-z][A-Za-z']*/g,w=>w[0]+"_".repeat(w.length-1));
+function showQ(){
+  const x=quiz[qi],m=$("mode").value;$("qinfo").textContent=`${qi+1} / ${quiz.length}`;
+  $("qtext").textContent=m==="je"?x.ja:m==="hint"?x.ja+"\n"+hint(x.en):"音声を聞いて、まねして言ってください。";
+  $("qtext").style.whiteSpace="pre-wrap";$("key").hidden=true;
+}
+function reveal(){const x=quiz[qi];$("key").replaceChildren(el("div",x.en),el("div",x.ja,"sub"));if(x.note)$("key").append(el("div",x.note,"note"));$("key").hidden=false}
+$("start").onclick=()=>{
+  quiz=items.filter(x=>$("scope").value==="all"||!x.ok);
+  if($("shuffle").checked)for(let i=quiz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quiz[i],quiz[j]]=[quiz[j],quiz[i]]}
+  if(!quiz.length){say("練習する文がありません。");$("q").hidden=true;return}
+  qi=0;say();$("q").hidden=false;showQ();if($("mode").value==="li")speak(quiz[0].en);
+};
+function mark(ok){quiz[qi].ok=ok;save();if(++qi>=quiz.length){$("q").hidden=true;say(`一周しました。まだ言えない文は${items.filter(x=>!x.ok).length}件です。`);return}showQ();if($("mode").value==="li")speak(quiz[qi].en)}
+$("ok").onclick=()=>mark(true);$("ng").onclick=()=>mark(false);
+$("qplay").onclick=()=>speak(quiz[qi].en);$("qplay3").onclick=()=>speak(quiz[qi].en,3);$("show").onclick=reveal;
 $("mode").onchange=$("scope").onchange=()=>{$("q").hidden=true};
-$("qplay").onclick=()=>speak(quiz[qi].en);
-$("show").onclick=()=>{const c=quiz[qi],b=el("button","▶ 英文を聞く");b.onclick=()=>speak(c.en);$("key").replaceChildren(el("div",c.en),el("div",c.ja),el("div","構文: "+c.p,"sub"),b);$("key").hidden=false};
-$("next").onclick=()=>{qi=(qi+1)%quiz.length;say(qi?"":"一周しました。");showQ()};
 $("exp").onclick=()=>copy(JSON.stringify(items),$("io"));
-let sure=false;
-$("imp").onclick=()=>{let a;try{a=JSON.parse($("io").value)}catch{}if(!valid(a)){say("内容を読み取れません。コピーした全文を貼り付けてください。");return}if(!sure){sure=true;say("今のデータは置き換わります。よければもう一度押してください。");return}sure=false;items=a;broken=false;sel=0;$("io").value="";save();render();say("復元しました。")};
-$("tabs").onclick=e=>{const t=e.target.dataset.t;if(!t)return;for(const s of["learn","quiz","data"])$(s).hidden=s!==t;for(const b of $("tabs").children)b.classList.toggle("on",b===e.target);$("q").hidden=true;say()};
+let sureImp=false;
+$("imp").onclick=()=>{let a;try{a=JSON.parse($("io").value)}catch{}if(!valid(a)){say("内容を読み取れません。コピーした全文を貼り付けてください。");return}if(!sureImp){sureImp=true;say("今のデータは置き換わります。よければもう一度押してください。");return}sureImp=false;items=a;broken=false;$("io").value="";save();render();say("復元しました。")};
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(!t)return;for(const s of["learn","quiz","data"])$(s).hidden=s!==t;for(const b of $("tabs").children)b.classList.toggle("on",b===e.target);$("q").hidden=true;say();render()};
 render();if(broken)save();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
